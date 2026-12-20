@@ -1060,7 +1060,7 @@ function applyLang(l){
 function switchLang(e){ if (e) e.stopPropagation(); const m = document.getElementById('lang-menu'); const b = document.getElementById('lang-btn'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); }
 document.addEventListener('click', e => { const w = document.getElementById('lang-wrap'); if (w && !w.contains(e.target)) { document.getElementById('lang-menu').hidden = true; document.getElementById('lang-btn').setAttribute('aria-expanded','false'); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const m = document.getElementById('lang-menu'); if (m && !m.hidden) { m.hidden = true; document.getElementById('lang-btn').focus(); } } });
-(function(){ let s = null; try { s = localStorage.getItem('sorted_lang'); } catch(e){} if (s === 'he') applyLang('he'); else if (s === 'en') applyLang('en'); else if (s === 'es') { t.es = Object.assign({}, t.en); applyLang('es'); } })();
+(function(){ let s = null; try { s = localStorage.getItem('sorted_lang'); } catch(e){} try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'he' || q === 'en' || q === 'es') s = q; } catch(e){} if (s === 'he') applyLang('he'); else if (s === 'en') applyLang('en'); else if (s === 'es') { t.es = Object.assign({}, t.en); applyLang('es'); } })();
 
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('sc', scrollY > 10), {passive:true});
